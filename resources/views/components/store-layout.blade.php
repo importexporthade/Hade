@@ -573,7 +573,7 @@
                             <p class="text-[0.55rem] font-semibold tracking-[0.2em] text-burgundy/60 uppercase">Resumen del pedido</p>
                             <span class="mt-1 block text-sm text-ink/60">Total</span>
                         </div>
-                        <span class="font-serif text-3xl leading-none font-semibold whitespace-nowrap text-burgundy" data-cart-total></span>
+                        <span class="text-3xl leading-none font-semibold whitespace-nowrap text-burgundy" data-cart-total></span>
                     </div>
 
                     <div class="mt-5 space-y-3" data-cart-step="items">
@@ -602,7 +602,7 @@
                         <a class="line-clamp-2 text-sm leading-snug font-semibold text-ink transition-colors hover:text-burgundy" data-item-name></a>
                         <button type="button" class="grid size-8 shrink-0 place-items-center rounded-full text-ink/40 transition hover:bg-rose-light hover:text-sale focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sale" data-item-remove aria-label="Quitar del carrito"><x-store.icon name="trash" class="size-4" /></button>
                     </div>
-                    <span class="mt-1 font-serif text-base font-semibold text-burgundy" data-item-price></span>
+                    <span class="mt-1 text-base font-semibold text-burgundy" data-item-price></span>
 
                     <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
                         <div class="flex items-center rounded-full border border-rose/40 bg-cream">
