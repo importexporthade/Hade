@@ -34,7 +34,7 @@
                     </div>
 
                     <ul class="mt-8 hidden max-w-2xl gap-3 border-t border-emerald/15 pt-5 text-xs text-ink/70 sm:grid-cols-3 sm:text-sm lg:mt-10 lg:grid">
-                        @foreach (['Aplicación sencilla', 'Hasta 14 días', 'Diseños únicos'] as $benefit)
+                        @foreach (['Aplicación sencilla', '2 a 3 semanas', 'Diseños únicos'] as $benefit)
                             <li class="flex items-center gap-2.5">
                                 <span class="grid size-6 shrink-0 place-items-center rounded-full border border-emerald/20 bg-white/60 text-emerald">
                                     <x-store.icon name="check" class="size-3.5" />
