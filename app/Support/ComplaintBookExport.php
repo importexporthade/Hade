@@ -46,7 +46,7 @@ final class ComplaintBookExport
             ->orderBy('year')
             ->orderBy('sequence')
             ->each(function (Complaint $complaint) use ($file): void {
-                fputcsv($file, self::row($complaint), escape: '');
+                fputcsv($file, array_map(self::withoutFormula(...), self::row($complaint)), escape: '');
             });
 
         rewind($file);
@@ -54,6 +54,20 @@ final class ComplaintBookExport
         fclose($file);
 
         return $csv;
+    }
+
+    /**
+     * Keeps what a customer typed in the public form from running as a formula when the file
+     * opens in Excel: a cell starting with "=", "+", "-", "@" or a tab gets a leading apostrophe.
+     * Phone numbers like "+51 987 654 321" stay as they are, since digits alone cannot run anything.
+     */
+    private static function withoutFormula(string $cell): string
+    {
+        if (! preg_match('/^[=+\-@\t\r]/', $cell) || preg_match('/^[+\-]?[\d\s().-]+$/', $cell)) {
+            return $cell;
+        }
+
+        return "'{$cell}";
     }
 
     /**

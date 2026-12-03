@@ -70,6 +70,26 @@ class ComplaintDocumentsTest extends TestCase
         $this->assertStringNotContainsString('Fuera del rango', $csv);
     }
 
+    public function test_text_from_the_public_form_cannot_run_as_a_formula_in_excel(): void
+    {
+        Complaint::factory()->create([
+            'consumer_name' => '=HYPERLINK("http://example.test","Abrir")',
+            'item_description' => '@SUM(A1)',
+            'detail' => '-1+1',
+            'consumer_request' => "\tTab",
+            'phone' => '+51 987 654 321',
+            'created_at' => '2026-10-19 18:00:00',
+        ]);
+
+        $csv = ComplaintBookExport::csv(Carbon::parse('2026-10-19'), Carbon::parse('2026-10-19'));
+
+        $this->assertStringContainsString('"\'=HYPERLINK(""http://example.test"",""Abrir"")"', $csv);
+        $this->assertStringContainsString("'@SUM(A1)", $csv);
+        $this->assertStringContainsString("'-1+1", $csv);
+        $this->assertStringContainsString("\"'\tTab\"", $csv);
+        $this->assertStringContainsString('"+51 987 654 321"', $csv);
+    }
+
     public function test_the_export_downloads_from_the_book_list(): void
     {
         Livewire::test(ListComplaints::class)
